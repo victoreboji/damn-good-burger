@@ -1,6 +1,6 @@
 # Damn Good Burger
 
-A restaurant website I am building to practice HTML, CSS, and frontend development. The design uses green, purple, white, and black branding with matching food photography.
+A fictional restaurant website I am building to practice HTML, CSS, and frontend development. The design uses green, purple, and cream accents with matching food photography.
 
 ## Project status
 
@@ -9,17 +9,17 @@ Work in progress. The homepage, food menu, sides, shakes, and footer are built. 
 ## Features so far
 
 - Sticky header with a restaurant logo and navigation links.
-- Storefront hero image, introductory text, and a View Menu link.
-- Separate Our Menu, Sides, and Shakes sections.
+- Storefront hero image with a green gradient overlay, responsive uppercase heading, location line, and View Menu and Reserve a Table links.
+- Full-width Our Menu heading, centered menu introduction, and left-aligned category links to Burgers, Sides, and Shakes.
 - Menu cards with food images, prices, and expandable descriptions using native HTML `details` and `summary` elements.
 - Flexbox layouts with wrapping and evenly distributed menu cards.
-- Footer with opening hours, a clickable phone number, and social media icons.
-- Image alternative text, accessible social link labels, and visible keyboard focus styling on menu summaries.
+- Footer with opening hours, a clickable phone number, social media icons, and a fictional restaurant portfolio notice.
+- Image alternative text, accessible social link labels, and visible keyboard focus styling on menu summaries, reservation inputs, and the reservation button.
 - Page title, description, and viewport metadata.
 
 ## Core Updates
 
-- Defined `--brand-green` as a shared CSS custom property for the menu headings, reservation button, and footer headings.
+- Defined `--brand-green` as a shared CSS custom property, currently reused for the Our Menu heading, category links, and footer headings.
 - Added hover effects to menu cards so visitors get visual feedback as they browse.
 - Built a responsive reservation request form and linked it from **Reserve** in the header. The form is ready for a future submission handler so the restaurant can receive requests and confirm availability.
 - Updated the restaurant logo to link to `#home`, so clicking it returns visitors to the top of the homepage.
@@ -61,10 +61,34 @@ You can also open `index.html` directly in a browser; no build step or package i
 - Classes, IDs, and CSS selectors.
 - The box model: width, padding, borders, and margins.
 - Flexbox alignment, wrapping, gaps, and spacing.
-- Relative units such as `rem` and `vh`.
+- Relative units such as `rem`, `vh`, and `vw`, plus fluid heading sizing with `clamp()`.
+- CSS Grid columns, spanning, media queries, and targeted overrides through specificity.
 - Image sizing and background images.
 - Basic accessibility and keyboard interaction.
 - Saving and sharing progress with Git and GitHub.
+
+## Redesign and implementation decisions
+
+A Base44 visual prototype informed this redesign. I selected specific layout and styling ideas and applied them to the existing HTML/CSS project with AI-assisted coaching and implementation support.
+
+- **Header and navigation.** Reduced vertical navigation padding and used uppercase links. Flexbox separates the logo and links across the available header width, with wrapping for smaller screens. The header navigation rules are scoped to `header nav`, allowing the separate menu category navigation to have its own layout.
+- **Hero readability.** A green gradient is layered over the existing storefront photograph. The content is vertically centered, with a purple accent border, responsive horizontal padding, and a heading sized with `clamp()`.
+- **Targeted selectors.** `.hero-content p` provides shared paragraph styles. `.hero-content .hero-eyebrow` has higher specificity and overrides the font size and weight for the location line. Similarly, `.hero-actions .btn` customizes the hero links within their container, and `.hero-actions .btn-secondary` supplies the outlined appearance.
+- **Menu spacing and headings.** A local `--menu-padding` custom property controls section padding. Negative inline margins using that same value extend the Our Menu heading through the horizontal padding. Burgers, Sides, and Shakes use matching `h3` headings that can share one category-heading rule. The introduction has a thin bottom border and the category links use wrapping Flexbox.
+- **Existing menu interactions.** The original food images, prices, and native `details` and `summary` descriptions remain part of the design.
+- **Reservation layout.** The `.reservation-intro` wrapper groups the heading and description. The panel starts with a stacked layout and uses `1fr 1.2fr` columns at 800px and wider. A nested form grid pairs fields using `repeat(2, minmax(0, 1fr))`. The name fieldset and submit button span both columns with `grid-column: 1 / -1`.
+- **Form styling.** Transparent inputs with bottom borders, uppercase labels, and a cream submit button reflect the prototype. `color-scheme: dark` helps native date and time controls suit the dark panel.
+
+## Manual checks
+
+The learner reported passing these browser checks during the redesign on November 21, 2026.
+
+- Resized between wide and narrow layouts and checked the header, hero, menu cards, reservation section, and footer for readable content, fitting controls, and horizontal overflow.
+- Checked the reservation breakpoint, including the introduction and form switching between stacked and side-by-side layouts and paired fields adapting to available space.
+- Used Tab to navigate links, menu summaries, reservation fields, and the submit button and confirmed visible keyboard focus.
+- Confirmed the full-width Our Menu bar and matching category heading appearance in the preview.
+
+These checks record the manual review completed so far. Additional browser, device, screen-reader, and measured contrast checks remain follow-through work.
 
 ## Still to do
 
@@ -72,7 +96,7 @@ You can also open `index.html` directly in a browser; no build step or package i
 - Build the Reviews section and connect it to the header navigation.
 - Replace social media homepage placeholders with actual restaurant profile URLs.
 - Confirm restaurant contact information, hours, menu prices, ingredient claims, and allergen information before public use.
-- Test and refine the layout on smaller screens, especially the header and navigation.
+- Continue checking the layout as new content is added and extend testing to additional browsers and physical devices.
 - Continue accessibility checks and add JavaScript only when a feature needs it.
 
 ## Assets and content

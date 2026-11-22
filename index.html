@@ -33,18 +33,36 @@
   <main>
     <section class="hero">
       <div class="hero-content">
-        <h1>DAMN GOOD BURGER SINCE 2015</h1>
+        <p class="hero-eyebrow">Austin, Texas · Since 2015</p>
+        <h1>Damn Good Burger</h1>
         <p>
           From our ranch to your table, we keep things simple:
-          quality burgers, crispy sides, and creamy shakes.
+          quality burgers, crispy sides and creamy shakes.
           Quality we live by.
         </p>
-        <a href="#menu" class="btn">View Menu</a>
+        <nav class="hero-actions">
+          <a href="#menu" class="btn">View Menu</a>
+          <a href="#reserve" class="btn btn-secondary">Reserve a Table</a>
+        </nav>
       </div>
     </section>
 
     <section id="menu" class="menu-section">
       <h2>Our Menu</h2>
+      <div class="menu-intro">
+        <p>
+          Everything is ground, griddled and hand-cut in house.
+          Prices are for the item alone, so build the plate you want.
+        </p>
+
+        <nav class="menu-categories"  aria-label="Menu categories">
+          <a href="#burgers">Burgers</a>
+          <a href="#sides">Sides</a>
+          <a href="#shakes">Shakes</a>
+        </nav>
+      </div>
+
+      <h3 id="burgers">Burgers</h3>
       <div class="menu-grid">
         <article class="menu-item">
           <details>
@@ -136,7 +154,7 @@
     </section>
 
     <section id="sides" class="menu-section">
-      <h2>Sides</h2>
+      <h3>Sides</h3>
       <div class="menu-grid">
         <article class="menu-item">
           <details>
@@ -176,7 +194,7 @@
     </section>
 
     <section id="shakes" class="menu-section">
-      <h2>Shakes</h2>
+      <h3>Shakes</h3>
       <div class="menu-grid">
         <article class="menu-item">
           <details>
@@ -221,8 +239,10 @@
     </section>
 
     <section id="reserve" aria-labelledby="reserve-heading">
-      <h2 id="reserve-heading">Damn Good Burger Reservation Form</h2>
-      <p>Request a table and we’ll contact you to confirm availability.</p>
+      <div class="reservation-intro">
+        <h2 id="reserve-heading">Damn Good Burger Reservation Form</h2>
+        <p>Request a table and we’ll contact you to confirm availability.</p>
+      </div>
       <form>
         <fieldset>
           <legend>Full Name</legend>
@@ -305,6 +325,10 @@
         </a>
       </div>
     </div>
+    <p class="project-notice">
+      Damn Good Burger is a fictional restaurant created as a frontend
+      portfolio project.
+    </p>
   </footer>
 
 </body>
