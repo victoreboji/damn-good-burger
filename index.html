@@ -14,7 +14,7 @@
 
 <body>
   <header id="home">
-    <nav>
+    <nav aria-label="Main navigation">
       <div class="logo">
         <a href="#home">
           <img src="images/damn-good-burger-logo.png" alt="Damn Good Burger home">
@@ -40,7 +40,7 @@
           quality burgers, crispy sides and creamy shakes.
           Quality we live by.
         </p>
-        <nav class="hero-actions">
+        <nav class="hero-actions" aria-label="Hero navigation">
           <a href="#menu" class="btn">View Menu</a>
           <a href="#reserve" class="btn btn-secondary">Reserve a Table</a>
         </nav>
@@ -290,6 +290,10 @@
 
         <button type="submit">Request Reservation</button>
       </form>
+    </section>
+    <section id="reviews" aria-labelledby="reviews-heading">
+      <h2 id="reviews-heading">Customer Reviews</h2>
+      <p>This is a fictional restaurant portfolio project. Customer reviews have not been collected.</p>
     </section>
   </main>
 

@@ -88,12 +88,43 @@ The learner reported passing these browser checks during the redesign on Novembe
 - Used Tab to navigate links, menu summaries, reservation fields, and the submit button and confirmed visible keyboard focus.
 - Confirmed the full-width Our Menu bar and matching category heading appearance in the preview.
 
-These checks record the manual review completed so far. Additional browser, device, screen-reader, and measured contrast checks remain follow-through work.
+These checks record the manual review completed so far. Additional browser, physical-device, and screen-reader checks remain follow-through work. Selected color pairs were measured in the follow-up below.
+
+## Accessibility and maintainability follow-up
+
+Updated on November 26, 2026.
+
+- Centralized the color palette and repeated spacing values in CSS custom properties. The menu padding remains a section-scoped value.
+- Added intentional focus-visible outlines for the main navigation, including the home logo link, and a shared link focus style. Hero and reservation controls use cream outlines against dark backgrounds.
+- Added a reduced-motion media query that disables navigation movement and navigation/button transitions when that preference is enabled.
+- Added a Reviews destination with an explicit empty state for this fictional restaurant. No customer testimonials have been collected.
+- Strengthened the hero overlay from a minimum opacity of 0.45 to 0.72 after checking the text contrast over a worst-case white photo pixel.
+
+### Calculated contrast checks
+
+Ratios were calculated from the stylesheet's sRGB values using relative luminance. Text checks use a 4.5:1 target; non-text focus indicators and field boundaries use 3:1. The hero value is a conservative compositing estimate over white at the overlay's lightest end.
+
+| Pair | Calculated ratio | Target |
+| --- | --- | --- |
+| Header navigation text | 11.66:1 | 4.5:1 |
+| Header hover | 5.11:1 | 4.5:1 |
+| Header focus outline | 9.42:1 | 3:1 |
+| Menu heading text | 6.95:1 | 4.5:1 |
+| Menu category links | 6.41:1 | 4.5:1 |
+| Menu summary focus | 9.42:1 | 3:1 |
+| Reservation text / focus | 12.22:1 | 4.5:1 |
+| Reservation placeholder | 7.70:1 | 4.5:1 |
+| Input bottom border | 5.21:1 | 3:1 |
+| Footer heading | 6.26:1 | 4.5:1 |
+| Review heading | 6.45:1 | 4.5:1 |
+| Hero cream text / focus, conservative estimate | 5.60:1 | 4.5:1 |
+
+These calculations cover the listed pairs. Browser rendering, autofill, native control details, and all interactive states still need visual review. Chrome headless exited before loading the page in this environment, so no new browser rendering or reduced-motion emulation result is claimed. Multiple-browser and physical-device tests remain pending, alongside a screen-reader check.
 
 ## Still to do
 
 - Connect the reservation form to a submission handler so the restaurant can receive requests and confirm availability.
-- Build the Reviews section and connect it to the header navigation.
+- Add real reviews if the project is adapted for a real restaurant; the current Reviews section explicitly states that none have been collected.
 - Replace social media homepage placeholders with actual restaurant profile URLs.
 - Confirm restaurant contact information, hours, menu prices, ingredient claims, and allergen information before public use.
 - Continue checking the layout as new content is added and extend testing to additional browsers and physical devices.

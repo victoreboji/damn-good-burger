@@ -2,10 +2,50 @@
 
 :root {
     --brand-green: #19672e;
+    --brand-purple: #800080;
+    --brand-purple-hover: #580058;
+    --color-cream: #fbf3e8;
+    --color-green-dark: #143522;
+    --color-green-ink: #12351f;
+    --color-white: #ffffff;
+    --color-text: #111111;
+    --color-nav-hover: #0f8000;
+    --color-cream-hover: #e7ddcd;
+    --color-menu: #f2f7f3;
+    --color-menu-warm: #faf6ef;
+    --color-divider: #d8cedd;
+    --color-card-border: #dddddd;
+    --color-card-hover: #176b32;
+    --color-input-border: #8fa797;
+    --color-placeholder: #b8c8bd;
+    --color-footer: #f3f3f3;
+    --color-footer-border: #cccccc;
+    --color-nav-text: rgba(0, 0, 0, 0.779);
+    --shadow-card: 0 4px 12px rgba(0, 0, 0, 0.12);
+    --hero-overlay-start: rgba(12, 43, 27, 0.92);
+    --hero-overlay-end: rgba(12, 43, 27, 0.72);
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-3: 0.75rem;
+    --space-4: 1rem;
+    --space-5: 1.25rem;
+    --space-6: 1.5rem;
+    --space-8: 2rem;
+    --space-12: 3rem;
+    --space-16: 4rem;
 }
 
 * {
     box-sizing: border-box;
+}
+
+body {
+    color: var(--color-text);
+}
+
+a:focus-visible {
+    outline: 3px solid var(--brand-purple);
+    outline-offset: 4px;
 }
 
 /* Header and navigation */
@@ -13,7 +53,7 @@
 header {
     position: sticky;
     top: 0;
-    background-color: white;
+    background-color: var(--color-white);
     z-index: 100;
 }
 
@@ -22,8 +62,12 @@ header nav {
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
-  gap: 0.75rem;
-  padding: 0.5rem 1.25rem;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-5);
+}
+
+.logo a {
+    display: inline-block;
 }
 
 .logo img {
@@ -33,51 +77,57 @@ header nav {
     display: block;
 }
 
-nav>ul {
+header nav>ul {
     display: flex;
     flex-wrap: wrap;
-    gap: 1rem;
+    gap: var(--space-4);
     list-style: none;
     margin: 0;
     padding: 0;
 }
 
-body nav ul li {
+header nav ul li {
     display: inline-block;
     margin: 0;
-    padding: 0 0.25rem;
+    padding: 0 var(--space-1);
 }
 
-body nav ul li a {
+header nav ul li a {
+    display: inline-block;
     text-decoration: underline;
-    color: rgba(0, 0, 0, 0.779);
+    color: var(--color-nav-text);
     font-weight: 500;
-    font-size: 17px;
     transition: color 0.3s ease, transform 0.3s ease;
     text-transform: uppercase;
     letter-spacing: 0.1em;
     font-size: 0.8rem;
 }
 
-body nav ul li a:hover {
-    color: rgb(15, 128, 0);
+header nav ul li a:hover {
+    color: var(--color-nav-hover);
     transform: translateY(-2px);
     display: inline-block;
+}
+
+header nav a:focus-visible {
+    outline: 3px solid var(--brand-purple);
+    outline-offset: 4px;
+    border-radius: var(--space-1);
 }
 
 /* Hero */
 
 .hero {
     min-height: 70vh;
-    padding: 4rem max(1.25rem, calc((100% - 1100px) / 2));
+    padding: var(--space-16) max(var(--space-5), calc((100% - 1100px) / 2));
     background-image:
-        linear-gradient(90deg, rgba(12, 43, 27, 0.92), rgba(12, 43, 27, 0.45)),
+        linear-gradient(90deg, var(--hero-overlay-start), var(--hero-overlay-end)),
         url("../images/storefront-hero.jpg");
     background-size: cover;
     background-position: center;
     display: flex;
     align-items: center;
-    border-bottom: 4px solid purple;
+    border-bottom: 4px solid var(--brand-purple);
 }
 
 .hero img {
@@ -89,19 +139,19 @@ body nav ul li a:hover {
 
 .hero-content {
     max-width: 32rem;
-    padding-left: 2rem;
-    border-left: 2px solid purple;
-    color: white;
+    padding-left: var(--space-8);
+    border-left: 2px solid var(--brand-purple);
+    color: var(--color-white);
 }
 
 .hero-content h1 {
-    margin: 1rem 0;
+    margin: var(--space-4) 0;
     font-family: Arial, Helvetica, sans-serif;
     font-weight: 800;
     font-size: clamp(2.5rem, 5vw, 4rem);
     line-height: 1.05;
     text-transform: uppercase;
-    color: white;
+    color: var(--color-white);
 }
 
 .hero-content p {
@@ -121,35 +171,35 @@ body nav ul li a:hover {
 }
 
 .btn {
-    background-color: purple;
-    color: white;
-    padding: 0.75rem 1.5rem;
+    background-color: var(--brand-purple);
+    color: var(--color-white);
+    padding: var(--space-3) var(--space-6);
     display: inline-block;
     text-decoration: none;
     border-radius: 0.5rem;
     transition: background-color 0.3s ease;
-    margin-top: 1rem;
+    margin-top: var(--space-4);
 }
 
 .btn:hover,
 .btn:focus-visible {
-    background-color: #580058;
+    background-color: var(--brand-purple-hover);
 }
 
 .hero-actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.75rem;
-    margin-top: 2rem;
+    gap: var(--space-3);
+    margin-top: var(--space-8);
 }
 
 .hero-actions .btn {
     margin-top: 0;
-    padding: 0.875rem 1.5rem;
-    border: 1px solid #fbf3e8;
+    padding: 0.875rem var(--space-6);
+    border: 1px solid var(--color-cream);
     border-radius: 0.25rem;
-    background-color: #fbf3e8;
-    color: #12351f;
+    background-color: var(--color-cream);
+    color: var(--color-green-ink);
     font-family: Arial, sans-serif;
     font-size: 0.8rem;
     font-weight: 700;
@@ -159,53 +209,58 @@ body nav ul li a:hover {
 
 .hero-actions .btn-secondary {
     background-color: transparent;
-    color: #fbf3e8;
+    color: var(--color-cream);
 }
 
 .hero-actions .btn:hover {
-    background-color: #e7ddcd;
-    color: #12351f;
+    background-color: var(--color-cream-hover);
+    color: var(--color-green-ink);
+}
+
+.hero-actions .btn:focus-visible {
+    outline: 3px solid var(--color-cream);
+    outline-offset: 4px;
 }
 
 /* Menu, burgers, sides, and shakes */
 
 #menu {
-    background-color: #f2f7f3;
+    background-color: var(--color-menu);
 }
 
 #sides,
 #shakes {
-    background-color: #faf6ef;
+    background-color: var(--color-menu-warm);
 }
 
 .menu-section {
     --menu-padding: min(2rem, 5vw);
-    padding: 3rem var(--menu-padding);
+    padding: var(--space-12) var(--menu-padding);
 }
 
 .menu-section>h2 {
     background-color: var(--brand-green);
-    color: white;
+    color: var(--color-white);
     text-align: center;
     text-transform: uppercase;
     font-family: Arial, sans-serif;
     font-size: 2rem;
-    padding: 1.25rem;
-    margin: 0 0 2rem;
-    border-bottom: 5px solid purple;
+    padding: var(--space-5);
+    margin: 0 0 var(--space-8);
+    border-bottom: 5px solid var(--brand-purple);
     margin-inline: calc(-1 * var(--menu-padding));
 }
 
 .menu-intro {
     max-width: 1100px;
-    margin: 0 auto 2rem;
-    padding-bottom: 2rem;
-    border-bottom: 1px solid #d8cedd;
+    margin: 0 auto var(--space-8);
+    padding-bottom: var(--space-8);
+    border-bottom: 1px solid var(--color-divider);
 }
 
 .menu-intro p {
     max-width: 60ch;
-    margin: 0 auto 1.5rem;
+    margin: 0 auto var(--space-6);
     line-height: 1.7;
     text-align: center;
 }
@@ -214,7 +269,7 @@ body nav ul li a:hover {
     display: flex;
     flex-wrap: wrap;
     justify-content: flex-start;
-    gap: 1.5rem;
+    gap: var(--space-6);
 }
 
 .menu-categories a {
@@ -230,25 +285,25 @@ body nav ul li a:hover {
 .menu-grid {
     display: flex;
     flex-wrap: wrap;
-    gap: 1.5rem;
+    gap: var(--space-6);
     align-items: flex-start;
     justify-content: space-evenly;
 }
 
 .menu-item {
-    border: 1px solid #dddddd;
-    padding: 1.5rem;
+    border: 1px solid var(--color-card-border);
+    padding: var(--space-6);
     border-radius: 0.5rem;
     width: 100%;
     max-width: 280px;
     text-align: center;
-    background-color: #ffffff;
+    background-color: var(--color-white);
 }
 
 .menu-item:hover,
 .menu-item:focus-within {
-    border-color: #176b32;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    border-color: var(--color-card-hover);
+    box-shadow: var(--shadow-card);
 }
 
 .menu-item summary {
@@ -264,7 +319,7 @@ body nav ul li a:hover {
 
 .menu-item summary span {
     display: block;
-    margin-top: 0.75rem;
+    margin-top: var(--space-3);
 }
 
 .menu-item summary span:first-of-type {
@@ -273,7 +328,7 @@ body nav ul li a:hover {
 }
 
 .menu-item summary:focus-visible {
-    outline: 3px solid purple;
+    outline: 3px solid var(--brand-purple);
     outline-offset: 6px;
     border-radius: 0.25rem;
 }
@@ -282,12 +337,12 @@ body nav ul li a:hover {
 
 #reserve {
     max-width: 1100px;
-    margin: 4rem auto;
-    padding: 2rem 1.25rem;
+    margin: var(--space-16) auto;
+    padding: var(--space-8) var(--space-5);
     display: grid;
-    gap: 2rem;
-    background-color: #143522;
-    color: #fbf3e8;
+    gap: var(--space-8);
+    background-color: var(--color-green-dark);
+    color: var(--color-cream);
     border-radius: 0.75rem;
     scroll-margin-top: 7rem;
 }
@@ -307,13 +362,13 @@ body nav ul li a:hover {
 #reserve form {
     display: flex;
     flex-direction: column;
-    gap: 1rem;
+    gap: var(--space-4);
 }
 
 .reservation-name-fields {
     display: flex;
     flex-wrap: wrap;
-    gap: 1rem;
+    gap: var(--space-4);
 }
 
 .reservation-name-fields>div {
@@ -326,7 +381,7 @@ body nav ul li a:hover {
 
 #reserve label {
     display: block;
-    margin-bottom: 0.5rem;
+    margin-bottom: var(--space-2);
     font-family: Arial, sans-serif;
     font-size: 0.75rem;
     font-weight: 700;
@@ -337,28 +392,28 @@ body nav ul li a:hover {
 #reserve input {
     width: 100%;
     min-width: 0;
-    padding: 0.75rem 0;
+    padding: var(--space-3) 0;
     border: 0;
-    border-bottom: 1px solid #8fa797;
+    border-bottom: 1px solid var(--color-input-border);
     border-radius: 0;
     background-color: transparent;
-    color: #fbf3e8;
+    color: var(--color-cream);
     color-scheme: dark;
     font: inherit;
 }
 
 #reserve input::placeholder {
-    color: #b8c8bd;
+    color: var(--color-placeholder);
     opacity: 1;
 }
 
 #reserve button {
     align-self: flex-start;
-    padding: 1rem 1.5rem;
-    border: 1px solid #fbf3e8;
+    padding: var(--space-4) var(--space-6);
+    border: 1px solid var(--color-cream);
     border-radius: 0.25rem;
-    background-color: #fbf3e8;
-    color: #143522;
+    background-color: var(--color-cream);
+    color: var(--color-green-dark);
     font-family: Arial, sans-serif;
     font-size: 0.8rem;
     font-weight: 700;
@@ -369,21 +424,21 @@ body nav ul li a:hover {
 
 #reserve input:focus-visible,
 #reserve button:focus-visible {
-    outline: 3px solid purple;
+    outline: 3px solid var(--color-cream);
     outline-offset: 4px;
 }
 
 @media (min-width: 800px) {
     #reserve {
         grid-template-columns: 1fr 1.2fr;
-        padding: 3rem;
-        gap: 3rem;
+        padding: var(--space-12);
+        gap: var(--space-12);
     }
 
     #reserve form {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 1.5rem;
+        gap: var(--space-6);
     }
 
     #reserve fieldset {
@@ -397,16 +452,36 @@ body nav ul li a:hover {
     }
 }
 
+/* Reviews */
+
+#reviews {
+    max-width: 1100px;
+    margin: var(--space-16) auto;
+    padding: var(--space-8) var(--space-5);
+    scroll-margin-top: 7rem;
+    background-color: var(--color-menu-warm);
+}
+
+#reviews h2 {
+    color: var(--brand-green);
+    font-family: Arial, sans-serif;
+}
+
+#reviews p {
+    max-width: 60ch;
+    line-height: 1.7;
+}
+
 /* Footer */
 
 footer {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
-    gap: 2rem;
-    padding: 2rem;
-    background-color: #f3f3f3;
-    border-top: 5px solid purple;
+    gap: var(--space-8);
+    padding: var(--space-8);
+    background-color: var(--color-footer);
+    border-top: 5px solid var(--brand-purple);
 }
 
 footer h2 {
@@ -417,7 +492,7 @@ footer h2 {
 
 .social-links {
     display: flex;
-    gap: 1rem;
+    gap: var(--space-4);
     align-items: center;
 }
 
@@ -429,9 +504,22 @@ footer h2 {
 
 .project-notice {
     flex-basis: 100%;
-    margin: 1rem 0 0;
-    padding-top: 1rem;
-    border-top: 1px solid #ccc;
+    margin: var(--space-4) 0 0;
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--color-footer-border);
     font-family: Arial, sans-serif;
     font-size: 0.875rem;
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+    header nav ul li a,
+    .btn {
+        transition: none;
+    }
+
+    header nav ul li a:hover {
+        transform: none;
+    }
 }
