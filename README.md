@@ -1,10 +1,14 @@
 # Damn Good Burger
 
+[View live demo](https://victoreboji.github.io/damn-good-burger/) · [View source](https://github.com/victoreboji/damn-good-burger)
+
 A fictional restaurant website I am building to practice HTML, CSS, and frontend development. The design uses green, purple, and cream accents with matching food photography.
 
 ## Project status
 
-Work in progress. The homepage, food menu, sides, shakes, and footer are built. The current page uses HTML and CSS without JavaScript functionality.
+Work in progress. The homepage, food menu, sides, shakes, reservation panel, Reviews empty state, and footer are built with HTML and CSS. The `js/script.js` file is linked to the page and contains console-based meal-budget practice. The script will evolve as interactive features are added. There is no visitor-facing calculator or reservation submission handler yet.
+
+The live demo serves the latest published version of `main`; local practice changes appear there after they are committed and pushed.
 
 ## Features so far
 
@@ -19,7 +23,7 @@ Work in progress. The homepage, food menu, sides, shakes, and footer are built. 
 
 ## Core Updates
 
-- Defined `--brand-green` as a shared CSS custom property, currently reused for the Our Menu heading, category links, and footer headings.
+- Centralized repeated colors and spacing in CSS custom properties, including the shared `--brand-green` value.
 - Added hover effects to menu cards so visitors get visual feedback as they browse.
 - Built a responsive reservation request form and linked it from **Reserve** in the header. The form is ready for a future submission handler so the restaurant can receive requests and confirm availability.
 - Updated the restaurant logo to link to `#home`, so clicking it returns visitors to the top of the homepage.
@@ -28,6 +32,7 @@ Work in progress. The homepage, food menu, sides, shakes, and footer are built. 
 
 - HTML — page structure, content, links, and expandable menu details.
 - CSS — layout, colors, spacing, typography, hover effects, and focus styling.
+- JavaScript — console-based meal calculations, budget comparisons, functions, parameters, arguments, return values, and a default parameter.
 - Git and GitHub — version control and project storage.
 - VS Code — code editing and local preview with Live Server.
 
@@ -44,7 +49,7 @@ damn-good-burger/
 ├── images/         # Food photography, logo, and hero image
 ├── logos/          # Social media SVG icons
 └── js/
-    └── script.js   # Reserved for future JavaScript work; not linked in the page
+    └── script.js   # Meal-budget and function practice; linked in the page
 ```
 
 ## View locally
@@ -69,7 +74,7 @@ You can also open `index.html` directly in a browser; no build step or package i
 
 ## Redesign and implementation decisions
 
-A Base44 visual prototype informed this redesign. I selected specific layout and styling ideas and applied them to the existing HTML/CSS project with AI-assisted coaching and implementation support.
+I developed this project with AI assistance for visual exploration, coaching, implementation support, and debugging. I selected layout and styling ideas, applied them to the HTML/CSS project, and documented the decisions as I learned.
 
 - **Header and navigation.** Reduced vertical navigation padding and used uppercase links. Flexbox separates the logo and links across the available header width, with wrapping for smaller screens. The header navigation rules are scoped to `header nav`, allowing the separate menu category navigation to have its own layout.
 - **Hero readability.** A green gradient is layered over the existing storefront photograph. The content is vertically centered, with a purple accent border, responsive horizontal padding, and a heading sized with `clamp()`.
@@ -78,6 +83,17 @@ A Base44 visual prototype informed this redesign. I selected specific layout and
 - **Existing menu interactions.** The original food images, prices, and native `details` and `summary` descriptions remain part of the design.
 - **Reservation layout.** The `.reservation-intro` wrapper groups the heading and description. The panel starts with a stacked layout and uses `1fr 1.2fr` columns at 800px and wider. A nested form grid pairs fields using `repeat(2, minmax(0, 1fr))`. The name fieldset and submit button span both columns with `grid-column: 1 / -1`.
 - **Form styling.** Transparent inputs with bottom borders, uppercase labels, and a cream submit button reflect the prototype. `color-scheme: dark` helps native date and time controls suit the dark panel.
+
+## JavaScript practice
+
+[`js/script.js`](js/script.js) contains exercises for the browser console:
+
+- Stores burger and fries prices, quantity, and budget in variables.
+- Uses `calculateMealCost(mealQuantity = 1)` to return a subtotal for a supplied quantity, or one meal when the argument is omitted.
+- Calculates the remaining budget and uses a comparison to produce a within-budget boolean.
+- Logs results using string concatenation and calls the function with different arguments.
+
+These are learning exercises. They do not update the displayed menu or form. Open `index.html` with Live Server and use Chrome’s Console (**Command + Option + J**) to inspect the output. Save `js/script.js` and refresh the page to run it again.
 
 ## Manual checks
 
