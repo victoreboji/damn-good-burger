@@ -26,6 +26,7 @@
         <li><a href="#menu">Menu</a></li>
         <li><a href="#reserve">Reserve</a></li>
         <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#cart">Cart (<span id="nav-cart-count">0</span>)</a></li>
       </ul>
     </nav>
   </header>
@@ -49,6 +50,18 @@
 
     <section id="menu" class="menu-section">
       <h2>Our Menu</h2>
+      <section id="cart" aria-label="Your cart">
+        <p id="cart-count" role="status">Cart: 0 items</p>
+        <p id="cart-empty">Your cart is empty.</p>
+        <ul id="cart-list" aria-label="Cart items" hidden></ul>
+        <p id="cart-subtotal">Subtotal: $0.00</p>
+        <button type="button" id="clear-cart" aria-label="Clear cart" title="Clear cart" hidden>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5m4-5v5" />
+          </svg>
+        </button>
+      </section>
       <div class="menu-intro">
         <p>
           Everything is ground, griddled and hand-cut in house.
@@ -88,6 +101,7 @@
               Special sauce contains egg.
             </p>
           </details>
+          <button type="button" class="menu-add" id="add-cheeseburger" aria-label="Add Cheeseburger to cart">+</button>
         </article>
         <article class="menu-item">
           <details>
@@ -113,6 +127,7 @@
               Special sauce contains egg.
             </p>
           </details>
+          <button type="button" class="menu-add" id="add-double-cheeseburger" aria-label="Add Double Cheeseburger to cart">+</button>
         </article>
         <article class="menu-item">
           <details>
@@ -138,6 +153,7 @@
               Bun contains gluten &amp; soy | Special sauce contains egg.
             </p>
           </details>
+          <button type="button" class="menu-add" id="add-grilled-chicken" aria-label="Add Grilled Chicken Sandwich to cart">+</button>
         </article>
         <article class="menu-item">
           <details>
@@ -149,6 +165,16 @@
 
             <p>Three biscuits served with your choice of white gravy or sausage gravy.</p>
           </details>
+          <form id="biscuits-order">
+            <label for="gravy-choice">Gravy</label>
+            <select id="gravy-choice" name="gravy" required>
+              <option value="">Choose gravy</option>
+              <option value="white">White gravy</option>
+              <option value="sausage">Sausage gravy</option>
+              <option value="both">Both gravies</option>
+            </select>
+            <button type="submit" class="menu-add" aria-label="Add Biscuits and Gravy to cart">+</button>
+          </form>
         </article>
       </div>
     </section>
@@ -167,6 +193,7 @@
             <p>Golden fresh-cut fries, made from fresh potatoes—not frozen or pre-bagged—lightly salted and served hot.
             </p>
           </details>
+          <button type="button" class="menu-add" id="add-fries" aria-label="Add Fries to cart">+</button>
         </article>
         <article class="menu-item">
           <details>
@@ -178,6 +205,7 @@
 
             <p>Golden, crispy potato bites with a fluffy center, lightly salted and served hot.</p>
           </details>
+          <button type="button" class="menu-add" id="add-tater-tots" aria-label="Add Tater Tots to cart">+</button>
         </article>
         <article class="menu-item">
           <details>
@@ -189,6 +217,7 @@
 
             <p>Golden, crispy breaded chicken tenders, served hot.</p>
           </details>
+          <button type="button" class="menu-add" id="add-chicken-tenders" aria-label="Add Chicken Tenders to cart">+</button>
         </article>
       </div>
     </section>
@@ -209,6 +238,15 @@
               Oreo cookie pieces.
             </p>
           </details>
+          <form id="oreo-order">
+            <label for="oreo-size">Size</label>
+            <select id="oreo-size" name="size" required>
+              <option value="">Choose size</option>
+              <option value="regular">Regular — $3.78</option>
+              <option value="large">Large — $5.20</option>
+            </select>
+            <button type="submit" class="menu-add" aria-label="Add Oreo Shake to cart">+</button>
+          </form>
         </article>
         <article class="menu-item">
           <details>
@@ -220,6 +258,15 @@
 
             <p>A rich, creamy chocolate shake, blended smooth and served cold.</p>
           </details>
+          <form id="chocolate-order">
+            <label for="chocolate-size">Size</label>
+            <select id="chocolate-size" name="size" required>
+              <option value="">Choose size</option>
+              <option value="regular">Regular — $3.20</option>
+              <option value="large">Large — $5.00</option>
+            </select>
+            <button type="submit" class="menu-add" aria-label="Add Chocolate Shake to cart">+</button>
+          </form>
         </article>
         <article class="menu-item">
           <details>
@@ -234,6 +281,15 @@
               and served cold.
             </p>
           </details>
+          <form id="vanilla-order">
+            <label for="vanilla-size">Size</label>
+            <select id="vanilla-size" name="size" required>
+              <option value="">Choose size</option>
+              <option value="regular">Regular — $3.10</option>
+              <option value="large">Large — $5.00</option>
+            </select>
+            <button type="submit" class="menu-add" aria-label="Add Vanilla Shake to cart">+</button>
+          </form>
         </article>
       </div>
     </section>
