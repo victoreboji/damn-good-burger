@@ -51,10 +51,11 @@
     <section id="menu" class="menu-section">
       <h2>Our Menu</h2>
       <section id="cart" aria-label="Your cart">
-        <p id="cart-count" role="status">Cart: 0 items</p>
+        <p id="cart-count">Cart: 0 items</p>
         <p id="cart-empty">Your cart is empty.</p>
         <ul id="cart-list" aria-label="Cart items" hidden></ul>
         <p id="cart-subtotal">Subtotal: $0.00</p>
+        <p id="cart-feedback" aria-live="polite" aria-atomic="true"></p>
         <button type="button" id="clear-cart" aria-label="Clear cart" title="Clear cart" hidden>
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
             stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -101,7 +102,7 @@
               Special sauce contains egg.
             </p>
           </details>
-          <button type="button" class="menu-add" id="add-cheeseburger" aria-label="Add Cheeseburger to cart">+</button>
+          <button type="button" class="menu-add" id="add-cheeseburger" data-add-item="cheeseburger" aria-label="Add Cheeseburger to cart">+</button>
         </article>
         <article class="menu-item">
           <details>
@@ -127,7 +128,7 @@
               Special sauce contains egg.
             </p>
           </details>
-          <button type="button" class="menu-add" id="add-double-cheeseburger" aria-label="Add Double Cheeseburger to cart">+</button>
+          <button type="button" class="menu-add" id="add-double-cheeseburger" data-add-item="double-cheeseburger" aria-label="Add Double Cheeseburger to cart">+</button>
         </article>
         <article class="menu-item">
           <details>
@@ -153,7 +154,7 @@
               Bun contains gluten &amp; soy | Special sauce contains egg.
             </p>
           </details>
-          <button type="button" class="menu-add" id="add-grilled-chicken" aria-label="Add Grilled Chicken Sandwich to cart">+</button>
+          <button type="button" class="menu-add" id="add-grilled-chicken" data-add-item="grilled-chicken" aria-label="Add Grilled Chicken Sandwich to cart">+</button>
         </article>
         <article class="menu-item">
           <details>
@@ -165,7 +166,7 @@
 
             <p>Three biscuits served with your choice of white gravy or sausage gravy.</p>
           </details>
-          <form id="biscuits-order">
+          <form id="biscuits-order" data-cart-product="biscuits">
             <label for="gravy-choice">Gravy</label>
             <select id="gravy-choice" name="gravy" required>
               <option value="">Choose gravy</option>
@@ -193,7 +194,7 @@
             <p>Golden fresh-cut fries, made from fresh potatoes—not frozen or pre-bagged—lightly salted and served hot.
             </p>
           </details>
-          <button type="button" class="menu-add" id="add-fries" aria-label="Add Fries to cart">+</button>
+          <button type="button" class="menu-add" id="add-fries" data-add-item="fries" aria-label="Add Fries to cart">+</button>
         </article>
         <article class="menu-item">
           <details>
@@ -205,7 +206,7 @@
 
             <p>Golden, crispy potato bites with a fluffy center, lightly salted and served hot.</p>
           </details>
-          <button type="button" class="menu-add" id="add-tater-tots" aria-label="Add Tater Tots to cart">+</button>
+          <button type="button" class="menu-add" id="add-tater-tots" data-add-item="tater-tots" aria-label="Add Tater Tots to cart">+</button>
         </article>
         <article class="menu-item">
           <details>
@@ -217,7 +218,7 @@
 
             <p>Golden, crispy breaded chicken tenders, served hot.</p>
           </details>
-          <button type="button" class="menu-add" id="add-chicken-tenders" aria-label="Add Chicken Tenders to cart">+</button>
+          <button type="button" class="menu-add" id="add-chicken-tenders" data-add-item="chicken-tenders" aria-label="Add Chicken Tenders to cart">+</button>
         </article>
       </div>
     </section>
@@ -238,7 +239,7 @@
               Oreo cookie pieces.
             </p>
           </details>
-          <form id="oreo-order">
+          <form id="oreo-order" data-cart-product="oreo">
             <label for="oreo-size">Size</label>
             <select id="oreo-size" name="size" required>
               <option value="">Choose size</option>
@@ -258,7 +259,7 @@
 
             <p>A rich, creamy chocolate shake, blended smooth and served cold.</p>
           </details>
-          <form id="chocolate-order">
+          <form id="chocolate-order" data-cart-product="chocolate">
             <label for="chocolate-size">Size</label>
             <select id="chocolate-size" name="size" required>
               <option value="">Choose size</option>
@@ -281,7 +282,7 @@
               and served cold.
             </p>
           </details>
-          <form id="vanilla-order">
+          <form id="vanilla-order" data-cart-product="vanilla">
             <label for="vanilla-size">Size</label>
             <select id="vanilla-size" name="size" required>
               <option value="">Choose size</option>
@@ -297,9 +298,9 @@
     <section id="reserve" aria-labelledby="reserve-heading">
       <div class="reservation-intro">
         <h2 id="reserve-heading">Damn Good Burger Reservation Form</h2>
-        <p>Request a table and we’ll contact you to confirm availability.</p>
+        <p>Try the demo with fictional contact details. No request is sent or saved.</p>
       </div>
-      <form>
+      <form id="reservation-demo">
         <fieldset>
           <legend>Full Name</legend>
 
@@ -344,7 +345,8 @@
             required>
         </div>
 
-        <button type="submit">Request Reservation</button>
+        <button type="submit" disabled>Submit demo reservation</button>
+        <p id="reservation-feedback" role="status"></p>
       </form>
     </section>
     <section id="reviews" aria-labelledby="reviews-heading">
@@ -390,7 +392,7 @@
       portfolio project.
     </p>
   </footer>
-  <script src="js/script.js"></script>
+  <script type="module" src="js/script.js"></script>
 </body>
 
 </html>

@@ -6,7 +6,7 @@ A fictional restaurant website I am building to practice HTML, CSS, and frontend
 
 ## Project status
 
-Work in progress. The homepage, food menu, sides, shakes, reservation panel, Reviews empty state, and footer are built with HTML and CSS. The `js/script.js` file is linked to the page and contains console-based meal-budget practice. The script will evolve as interactive features are added. There is no visitor-facing calculator or reservation submission handler yet.
+The menu cart supports product options, quantity changes, and browser storage. The reservation form is a local frontend demo that shows submission feedback.
 
 The live demo serves the latest published version of `main`; local practice changes appear there after they are committed and pushed.
 
@@ -25,14 +25,14 @@ The live demo serves the latest published version of `main`; local practice chan
 
 - Centralized repeated colors and spacing in CSS custom properties, including the shared `--brand-green` value.
 - Added hover effects to menu cards so visitors get visual feedback as they browse.
-- Built a responsive reservation request form and linked it from **Reserve** in the header. The form is ready for a future submission handler so the restaurant can receive requests and confirm availability.
+- Built a responsive reservation request form and linked it from **Reserve** in the header. The form validates required inputs and shows demo feedback after a valid submission.
 - Updated the restaurant logo to link to `#home`, so clicking it returns visitors to the top of the homepage.
 
 ## Built with
 
 - HTML — page structure, content, links, and expandable menu details.
 - CSS — layout, colors, spacing, typography, hover effects, and focus styling.
-- JavaScript — console-based meal calculations, budget comparisons, functions, parameters, arguments, return values, and a default parameter.
+- JavaScript modules — cart state, event delegation, and demo reservation feedback.
 - Git and GitHub — version control and project storage.
 - VS Code — code editing and local preview with Live Server.
 
@@ -86,14 +86,14 @@ I developed this project with AI assistance for visual exploration, coaching, im
 
 ## JavaScript practice
 
-[`js/script.js`](js/script.js) contains exercises for the browser console:
+[`js/meal-budget-practice.js`](js/meal-budget-practice.js) contains exercises for the browser console:
 
 - Stores burger and fries prices, quantity, and budget in variables.
 - Uses `calculateMealCost(mealQuantity = 1)` to return a subtotal for a supplied quantity, or one meal when the argument is omitted.
 - Calculates the remaining budget and uses a comparison to produce a within-budget boolean.
 - Logs results using string concatenation and calls the function with different arguments.
 
-These are learning exercises. They do not update the displayed menu or form. Open `index.html` with Live Server and use Chrome’s Console (**Command + Option + J**) to inspect the output. Save `js/script.js` and refresh the page to run it again.
+These are learning exercises. They do not update the displayed menu or form. Open the site with Live Server. In the DevTools console, use `await import("./js/meal-budget-practice.js")` to run the exercise separately.
 
 ## Manual checks
 
